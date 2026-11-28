@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naimanka — Студия красоты в Туркестане</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Живой переливающийся шёлковый фон -->
+  <div class="silk-bg" aria-hidden="true">
+    <div class="silk-gradient"></div>
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo">N</span>
+        <div>
+          <div class="brand-name">Naimanka</div>
+          <div class="brand-sub">Beauty Studio · Туркестан</div>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#specialists">Специалисты</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#queue">Очередь</a>
+        <a href="#map-section">Карта</a>
+      </nav>
+
+      <a href="#calculator" class="btn-primary btn-sm-head">Рассчитать и записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Главный экран -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badges-row">
+            <span class="soft-badge">★ 2GIS Awards</span>
+            <span class="soft-badge">488 отзывов</span>
+            <span class="soft-badge">11-ші көше, 23/1</span>
+          </div>
+          <h1>Нежная эстетика и безупречный уход в <span>Naimanka</span></h1>
+          <p class="hero-lead">
+            Посмотрите график свободных мастеров, оцените живую очередь в студии и соберите точную стоимость процедур в онлайн-калькуляторе за 30 секунд.
+          </p>
+          <div class="hero-btns">
+            <a href="#calculator" class="btn-primary">Открыть калькулятор</a>
+            <a href="#queue" class="btn-outline">Смотреть очередь</a>
+          </div>
+        </div>
+
+        <div class="hero-summary-card">
+          <div class="summary-top">
+            <span class="live-dot"></span> Студия открыта · Туркестан
+          </div>
+          <h3>Быстрая сводка на сегодня</h3>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong id="heroMastersCount">3 мастера</strong>
+              <span>на смене сегодня</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="heroQueueCount">4 чел.</strong>
+              <span>сейчас в очереди</span>
+            </div>
+            <div class="mini-stat">
+              <strong>~25 мин</strong>
+              <span>ближайшее окно</span>
+            </div>
+          </div>
+          <a id="heroWaQuick" href="#" target="_blank" rel="noopener" class="btn-primary full-width">
+            Быстрая запись в WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Прайс услуг -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Меню процедур</span>
+            <h2>Услуги и прайс студии</h2>
+          </div>
+          <div class="tabs" id="categoryTabs"></div>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Специалисты + описание + таблица графика и текущих клиентов -->
+    <section class="section" id="specialists">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Команда студии</span>
+            <h2>Наши специалисты и загрузка</h2>
+          </div>
+          <p class="section-subtitle">Актуальное время прихода мастера и количество клиентов в работе прямо сейчас.</p>
+        </div>
+
+        <div class="specialists-grid" id="specialistsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Калькулятор покупки / стоимости услуг -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Онлайн-расчёт</span>
+            <h2>Калькулятор стоимости процедур</h2>
+          </div>
+          <p class="section-subtitle">Отметьте нужные услуги, выберите мастера и опции — расчёт обновится мгновенно.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-left">
+            <div class="calc-block">
+              <label class="block-label" for="calcMasterSelect">1. Выберите специалиста</label>
+              <select id="calcMasterSelect" class="input-field"></select>
+            </div>
+
+            <div class="calc-block">
+              <div class="block-label">2. Отметьте процедуры</div>
+              <div class="calc-checklist" id="calcChecklist"></div>
+            </div>
+
+            <div class="calc-block">
+              <div class="block-label">3. Дополнительные параметры</div>
+              <div class="options-row">
+                <label class="toggle-chip">
+                  <input type="checkbox" id="optDesign" />
+                  <span>Сложный дизайн / укрепление (+1 500 ₸)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="optRemove" />
+                  <span>Снятие старого покрытия (+1 000 ₸)</span>
+                </label>
+                <label class="toggle-chip discount-chip">
+                  <input type="checkbox" id="optFirstVisit" />
+                  <span>Первый визит в Naimanka (-10%)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-right">
+            <div class="receipt-card">
+              <div class="receipt-head">Ваш расчёт</div>
+              <div class="receipt-items" id="receiptItems">
+                <p class="muted-text">Выберите хотя бы одну услугу слева</p>
+              </div>
+
+              <div class="receipt-meta">
+                <div><span>Мастер:</span> <strong id="recMaster">—</strong></div>
+                <div><span>Длительность:</span> <strong id="recDuration">0 мин</strong></div>
+                <div><span>Скидка:</span> <strong id="recDiscount">0 ₸</strong></div>
+              </div>
+
+              <div class="receipt-total">
+                <span>Итого к оплате:</span>
+                <strong id="recTotal">0 ₸</strong>
+              </div>
+
+              <div class="calc-inputs">
+                <input type="text" id="calcClientName" class="input-field" placeholder="Ваше имя" />
+                <input type="text" id="calcVisitTime" class="input-field" placeholder="Желаемое время (напр. 16:30)" />
+              </div>
+
+              <button class="btn-primary full-width" id="sendCalcWaBtn">
+                Оформить запись в WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Живая очередь людей -->
+    <section class="section" id="queue">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Live-табло</span>
+            <h2>Очередь клиентов сейчас</h2>
+          </div>
+          <p class="section-subtitle">Следите за загрузкой зала в реальном времени или займите место онлайн.</p>
+        </div>
+
+        <div class="queue-layout">
+          <div class="queue-board">
+            <div class="queue-board-head">
+              <span>Талон / Клиент</span>
+              <span>Мастер и услуга</span>
+              <span>Статус</span>
+            </div>
+            <div id="queueList" class="queue-list"></div>
+          </div>
+
+          <div class="queue-join-card">
+            <h3>Встать в живую очередь</h3>
+            <p class="muted-text">Добавьте себя в табло ожидания и сразу продублируйте бронь администратору в WhatsApp.</p>
+            <input type="text" id="queueNameInput" class="input-field" placeholder="Ваше имя" />
+            <select id="queueMasterInput" class="input-field"></select>
+            <select id="queueServiceInput" class="input-field"></select>
+            <button class="btn-primary full-width" id="joinQueueBtn">Занять место в очереди</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карта в самом низу -->
+    <section class="section map-section" id="map-section">
+      <div class="container">
+        <div class="map-card">
+          <div class="map-info">
+            <span class="kicker">Как нас найти</span>
+            <h2>Naimanka на карте Туркестана</h2>
+            <p class="map-address"><strong>Адрес:</strong> 11-ші көше, 23/1, Туркестан</p>
+            <p class="map-address"><strong>Режим работы:</strong> Ежедневно с 09:00 до 21:00</p>
+            <p class="map-address"><strong>Рейтинг:</strong> 488 отзывов · Победитель 2GIS Awards</p>
+            <div class="map-btns">
+              <a href="https://go.2gis.com/MLCk5" target="_blank" rel="noopener" class="btn-primary">Открыть маршрут в 2ГИС</a>
+              <a id="footerWaBtn" href="#" target="_blank" rel="noopener" class="btn-outline">Написать в WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Карта расположения салона Naimanka в Туркестане"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=68.2350%2C43.2850%2C68.2850%2C43.3150&layer=mapnik&marker=43.2973%2C68.2602"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
